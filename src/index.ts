@@ -21,8 +21,16 @@ program
 
 program
   .command('init')
-  .option('--force', 'Force overwrite existing memory file')
-  .action(initMemory)
+  .description('Initialize ELLIOT.md in current directory')
+  .option('-f, --force', 'Overwrite existing ELLIOT.md')
+  .action(async (options) => {
+    try {
+      await initMemory(options);
+    } catch (error: any) {
+      console.error('❌ Error:', error.message);
+      process.exit(1);
+    }
+  });
 
 // Parsear argumentos de la línea de comandos
 program.parse();
